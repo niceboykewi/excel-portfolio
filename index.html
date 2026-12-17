@@ -5139,6 +5139,128 @@
       border-color: #bdb39e !important;
     }
 
+  
+    /* === v27: Smart Dynamic Breathing Light + 3-Tier Semantic Tags + Step Guide Capsule === */
+    .req-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      margin-left: 6px;
+      vertical-align: middle;
+      line-height: 1.45;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+    .req-tag-must {
+      background: #fdf1ef;
+      color: #9f3a2c;
+      border: 1px solid #ecc4bc;
+    }
+    .req-tag-must.is-done {
+      background: #e8f4ed;
+      color: #155c38;
+      border-color: #b7d9c4;
+    }
+    .req-tag-rec {
+      background: #ebf4ee;
+      color: #1d5c3b;
+      border: 1px solid #c3decb;
+    }
+    .req-tag-opt {
+      background: #f1ece2;
+      color: #635c50;
+      border: 1px solid #ded6c4;
+    }
+
+    /* Per-Step Task Guide Capsule */
+    .step-guide-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 9px 13px;
+      margin: 8px 0 14px;
+      border-radius: 11px;
+      background: #fffdf9;
+      border: 1px solid #e2dac9;
+      border-left: 3.5px solid #c28538;
+      font-size: 13px;
+      color: #3a362f;
+      box-shadow: 0 1px 4px rgba(45, 38, 28, 0.04);
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .step-guide-bar.all-done {
+      background: #eef6f1;
+      border-color: #c2decb;
+      border-left-color: #156940;
+      color: #145333;
+    }
+    .step-guide-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+    }
+    .step-guide-jump {
+      appearance: none;
+      border: 1px solid #156940;
+      background: #156940;
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+    .step-guide-jump:hover {
+      background: #105433;
+      transform: translateY(-1px);
+    }
+
+    /* Gentle Forest-Green Smart Breathing Ring on the Exact Next Required Field */
+    @keyframes smartFieldBreathe {
+      0%, 100% {
+        box-shadow: 0 0 0 2px rgba(21, 105, 64, 0.22), 0 0 0 0 rgba(21, 105, 64, 0.25);
+        border-color: #1d7a4c !important;
+      }
+      50% {
+        box-shadow: 0 0 0 3px rgba(21, 105, 64, 0.32), 0 0 0 7px rgba(21, 105, 64, 0.09);
+        border-color: #156940 !important;
+      }
+    }
+    .smart-field-breathe {
+      animation: smartFieldBreathe 2.1s ease-in-out infinite !important;
+    }
+
+    /* Step Tab Inline Status Badge (amber dot vs forest green check) */
+    .step-done-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+    }
+    .step-done-badge.pending {
+      color: #c28538;
+    }
+    .step-done-badge.done {
+      color: #156940;
+    }
+
+    @media print {
+      .req-tag, .step-guide-bar, .step-done-badge {
+        display: none !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -10936,11 +11058,295 @@
       }
       initMobilePolish();
 
+      // === v27: Smart Dynamic Breathing Light + 3-Tier Semantic Tags + Step Guide Capsule ===
+      function initSmartGuidance() {
+        // 1. Attach 3-tier semantic tags onto field labels
+        var tagSpecs = [
+          // Required (必填)
+          { selector: 'label[for="inpName"]', tier: 'must', key: 'inpName' },
+          { selector: 'label[for="inpClass"]', tier: 'must', key: 'inpClass' },
+          { selector: 'label[for="inpTitle"]', tier: 'must', key: 'inpTitle' },
+          { selector: 'label[for="inpMotivation"]', tier: 'must', key: 'inpMotivation' },
+          { selector: 'label[for="inpProcess"]', tier: 'must', key: 'inpProcess' },
+          { dotId: 'dotFormula', tier: 'must', key: 'formulas' },
+          { dotId: 'dotTrouble', tier: 'must', key: 'troubles' },
+          { selector: 'label[for="inpReflectMethod"]', tier: 'must', key: 'inpReflectMethod' },
+          { selector: 'label[for="inpReflectGrowth"]', tier: 'must', key: 'inpReflectGrowth' },
+          { selector: 'label[for="inpReflection"]', tier: 'must', key: 'inpReflection' },
+          // Recommended (建議寫・加分)
+          { selector: 'label[for="inpAbstract"]', tier: 'rec' },
+          { selector: 'label[for="inpTeacherGuide"]', tier: 'rec' },
+          { selector: 'label[for="inpGoals"]', tier: 'rec' },
+          { dotId: 'dotComp', tier: 'rec' },
+          { selector: 'label[for="inpProjectIntro"]', tier: 'rec' },
+          { selector: 'label[for="inpSummary"]', tier: 'rec' },
+          // Optional (選填・可略過)
+          { selector: 'label[for="inpSubtitle"]', tier: 'opt' },
+          { selector: 'label[for="inpTeacher"]', tier: 'opt' },
+          { selector: 'label[for="inpReferences"]', tier: 'opt' }
+        ];
+
+        tagSpecs.forEach(function(spec) {
+          var lbl = spec.selector ? document.querySelector(spec.selector) : null;
+          if (!lbl && spec.dotId) {
+            var dot = document.getElementById(spec.dotId);
+            if (dot) lbl = dot.closest('label');
+          }
+          if (!lbl || lbl.querySelector('.req-tag')) return;
+          var span = document.createElement('span');
+          span.className = 'req-tag req-tag-' + spec.tier;
+          if (spec.key) span.setAttribute('data-req-key', spec.key);
+          span.textContent = spec.tier === 'must' ? '必填' : (spec.tier === 'rec' ? '建議寫・加分' : '選填・可略過');
+          var tipBtn = lbl.querySelector('.tip-trigger');
+          if (tipBtn) lbl.insertBefore(span, tipBtn);
+          else lbl.appendChild(span);
+        });
+
+        // 2. Insert Per-Step Task Guide Capsule right under .step-desc on Steps 1..5
+        for (var s = 1; s <= 5; s++) {
+          var panel = document.getElementById('stepPanel' + s);
+          if (!panel || document.getElementById('stepGuideBar' + s)) continue;
+          var desc = panel.querySelector('.step-desc');
+          var bar = document.createElement('div');
+          bar.className = 'step-guide-bar';
+          bar.id = 'stepGuideBar' + s;
+          bar.setAttribute('role', 'status');
+          if (desc && desc.nextSibling) {
+            panel.insertBefore(bar, desc.nextSibling);
+          } else {
+            panel.insertBefore(bar, panel.firstChild);
+          }
+        }
+
+        // 3. Add step completion indicator badges onto step tabs
+        document.querySelectorAll('.step-tab[data-step]').forEach(function(tab) {
+          if (tab.querySelector('.step-done-badge')) return;
+          var badge = document.createElement('span');
+          badge.className = 'step-done-badge pending';
+          badge.textContent = '●';
+          badge.title = '此步驟尚有必填項目未完成';
+          tab.appendChild(badge);
+        });
+
+        function hasCleanText(id, minLen) {
+          var el = document.getElementById(id);
+          if (!el) return false;
+          var v = (el.value || '').trim();
+          if (v.length < (minLen || 1)) return false;
+          if (v.indexOf('【') !== -1 && v.indexOf('】') !== -1) return false;
+          return true;
+        }
+
+        function hasAnyFormula() {
+          if (typeof state !== 'undefined' && Array.isArray(state.formulas)) {
+            return state.formulas.some(function(f) {
+              return ((f.name || '').trim().length >= 2) && (((f.formula || '').trim().length >= 2) || ((f.purpose || '').trim().length >= 4));
+            });
+          }
+          return false;
+        }
+
+        function hasAnyTrouble() {
+          if (typeof state !== 'undefined' && Array.isArray(state.troubles)) {
+            return state.troubles.some(function(t) {
+              return ((t.issue || '').trim().length >= 4) && ((t.solution || '').trim().length >= 4);
+            });
+          }
+          return false;
+        }
+
+        function getStepRequirements(stepNum) {
+          if (stepNum === 1) {
+            return [
+              { key: 'inpName', label: '姓名', targetId: 'inpName', done: hasCleanText('inpName', 2) },
+              { key: 'inpClass', label: '班級與座號', targetId: 'inpClass', done: hasCleanText('inpClass', 2) },
+              { key: 'inpTitle', label: '成果主標題', targetId: 'inpTitle', done: hasCleanText('inpTitle', 4) }
+            ];
+          }
+          if (stepNum === 2) {
+            return [
+              { key: 'inpMotivation', label: '修課起點與動機', targetId: 'inpMotivation', done: hasCleanText('inpMotivation', 10) },
+              { key: 'inpProcess', label: '單元關聯與成長脈絡', targetId: 'inpProcess', done: hasCleanText('inpProcess', 10) }
+            ];
+          }
+          if (stepNum === 3) {
+            return [
+              { key: 'formulas', label: '至少 1 則單元解題筆記', targetId: 'btnAddFormula', done: hasAnyFormula() }
+            ];
+          }
+          if (stepNum === 4) {
+            return [
+              { key: 'troubles', label: '至少 1 則卡關除錯紀錄', targetId: 'btnAddTrouble', done: hasAnyTrouble() },
+              { key: 'inpReflectMethod', label: '學習省思（1）學習方法', targetId: 'inpReflectMethod', done: hasCleanText('inpReflectMethod', 8) },
+              { key: 'inpReflectGrowth', label: '學習省思（2）挫折突破', targetId: 'inpReflectGrowth', done: hasCleanText('inpReflectGrowth', 8) },
+              { key: 'inpReflection', label: '學習省思（3）未來延伸', targetId: 'inpReflection', done: hasCleanText('inpReflection', 8) }
+            ];
+          }
+          return [];
+        }
+
+        function jumpToField(targetId, stepToSwitch) {
+          if (stepToSwitch && typeof goToStep === 'function') {
+            goToStep(stepToSwitch);
+          }
+          setTimeout(function() {
+            var el = document.getElementById(targetId);
+            if (!el) return;
+            el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            if (typeof el.focus === 'function') el.focus({ preventScroll: true });
+            el.classList.remove('kewi-comic-jump-flash');
+            void el.offsetWidth;
+            el.classList.add('kewi-comic-jump-flash');
+            setTimeout(function() { el.classList.remove('kewi-comic-jump-flash'); }, 1400);
+          }, stepToSwitch ? 90 : 20);
+        }
+
+        var guideTimer = null;
+        function updateSmartGuidance() {
+          // Clear previous field breathing lights
+          document.querySelectorAll('.smart-field-breathe').forEach(function(el) {
+            el.classList.remove('smart-field-breathe');
+          });
+
+          var activePanel = document.querySelector('.step-panel.active');
+          var activeStep = activePanel ? parseInt(activePanel.id.replace('stepPanel', ''), 10) : 1;
+          var allGlobalMissing = [];
+
+          for (var s = 1; s <= 4; s++) {
+            var reqs = getStepRequirements(s);
+            var doneCnt = reqs.filter(function(r) { return r.done; }).length;
+            var missing = reqs.filter(function(r) { return !r.done; });
+            missing.forEach(function(m) { allGlobalMissing.push({ step: s, item: m }); });
+
+            // Update inline 必填 pill state
+            reqs.forEach(function(r) {
+              var pill = document.querySelector('.req-tag-must[data-req-key="' + r.key + '"]');
+              if (pill) {
+                pill.classList.toggle('is-done', r.done);
+                pill.textContent = r.done ? '✓ 已填' : '必填';
+              }
+            });
+
+            // Update Step Tab badge
+            var tab = document.querySelector('.step-tab[data-step="' + s + '"]');
+            var badge = tab ? tab.querySelector('.step-done-badge') : null;
+            if (badge) {
+              if (missing.length === 0) {
+                badge.className = 'step-done-badge done';
+                badge.textContent = '✓';
+                badge.title = '此步驟必填項目已全數完成';
+              } else {
+                badge.className = 'step-done-badge pending';
+                badge.textContent = '●';
+                badge.title = '尚有 ' + missing.length + ' 項必填未完成';
+              }
+            }
+
+            // Update Per-Step Guide Bar
+            var bar = document.getElementById('stepGuideBar' + s);
+            if (bar) {
+              if (missing.length === 0) {
+                bar.classList.add('all-done');
+                bar.innerHTML = '<span class="step-guide-left">✅ 本頁必填已全數完成（' + doneCnt + '/' + reqs.length + '）！可以安心點擊下方「下一步」囉</span>';
+              } else {
+                var nextItem = missing[0];
+                bar.classList.remove('all-done');
+                bar.innerHTML =
+                  '<span class="step-guide-left">📍 本頁必填進度：已完成 ' + doneCnt + ' / ' + reqs.length + ' 項（還差 ' + missing.length + ' 項）</span>' +
+                  '<button type="button" class="step-guide-jump" data-guide-target="' + nextItem.targetId + '">👉 點我跳去填「' + nextItem.label + '」</button>';
+                var jBtn = bar.querySelector('.step-guide-jump');
+                if (jBtn) {
+                  jBtn.addEventListener('click', (function(tid) {
+                    return function() { jumpToField(tid); };
+                  })(nextItem.targetId));
+                }
+              }
+            }
+          }
+
+          // Step 5 summary guide bar & Step 5 tab badge
+          var tab5 = document.querySelector('.step-tab[data-step="5"]');
+          var badge5 = tab5 ? tab5.querySelector('.step-done-badge') : null;
+          var bar5 = document.getElementById('stepGuideBar' + 5);
+          if (badge5) {
+            if (allGlobalMissing.length === 0) {
+              badge5.className = 'step-done-badge done';
+              badge5.textContent = '✓';
+              badge5.title = '全部必填已完成，可預覽並匯出';
+            } else {
+              badge5.className = 'step-done-badge pending';
+              badge5.textContent = '●';
+              badge5.title = '前面步驟尚有 ' + allGlobalMissing.length + ' 項必填待補';
+            }
+          }
+          if (bar5) {
+            if (allGlobalMissing.length === 0) {
+              bar5.classList.add('all-done');
+              bar5.innerHTML = '<span class="step-guide-left">🎉 全部步驟必填皆已完成！現在可點擊下方「完成・檢視範本」挑選 12 款排版並匯出</span>';
+            } else {
+              var firstMiss = allGlobalMissing[0];
+              bar5.classList.remove('all-done');
+              bar5.innerHTML =
+                '<span class="step-guide-left">📍 匯出前小提醒：前面步驟還差 ' + allGlobalMissing.length + ' 項必填（從步驟 ' + firstMiss.step + ' 開始）</span>' +
+                '<button type="button" class="step-guide-jump">👉 帶我去補「' + firstMiss.item.label + '」</button>';
+              var j5 = bar5.querySelector('.step-guide-jump');
+              if (j5) {
+                j5.addEventListener('click', function() { jumpToField(firstMiss.item.targetId, firstMiss.step); });
+              }
+            }
+          }
+
+          // Smart Breathing Light Logic on active step
+          var nextBtn = document.getElementById('btnNextStep');
+          if (activeStep >= 1 && activeStep <= 4) {
+            var curMissing = getStepRequirements(activeStep).filter(function(r) { return !r.done; });
+            if (curMissing.length > 0) {
+              var targetEl = document.getElementById(curMissing[0].targetId);
+              if (targetEl) targetEl.classList.add('smart-field-breathe');
+              if (nextBtn) {
+                nextBtn.classList.remove('btn-breathe');
+                nextBtn.textContent = '下一步 →（本頁尚有 ' + curMissing.length + ' 項必填）';
+              }
+            } else {
+              if (nextBtn) {
+                nextBtn.classList.add('btn-breathe');
+                nextBtn.textContent = '本頁已完成！前往下一步 →';
+              }
+            }
+          } else if (activeStep === 5 && nextBtn) {
+            if (allGlobalMissing.length === 0) {
+              nextBtn.classList.add('btn-breathe');
+              nextBtn.textContent = '全部完成！檢視 12 款範本 →';
+            } else {
+              nextBtn.classList.remove('btn-breathe');
+              nextBtn.textContent = '完成・檢視範本（尚有 ' + allGlobalMissing.length + ' 項必填待補）';
+            }
+          }
+        }
+
+        function scheduleSmartGuidance() {
+          clearTimeout(guideTimer);
+          guideTimer = setTimeout(updateSmartGuidance, 50);
+        }
+
+        document.addEventListener('input', scheduleSmartGuidance, true);
+        document.addEventListener('change', scheduleSmartGuidance, true);
+        document.addEventListener('click', function(e) {
+          if (e.target.closest('.step-tab, #btnPrevStep, #btnNextStep, .starter-chip, .spark-chip, .match-tile, .puzzle-tile, .mood-btn, .preset-card, #btnAddFormula, #btnAddTrouble, #btnSampleMotivation, #btnSampleProcess, #btnSampleAuth, #btnSampleReflection, #btnBuildStory, #btnLoadDemo')) {
+            scheduleSmartGuidance();
+          }
+        }, true);
+
+        window.updateSmartGuidance = updateSmartGuidance;
+        setTimeout(updateSmartGuidance, 120);
+      }
+
       syncInputsFromState();
       renderAll();
       bindEvents();
       initTooltips();
       goToStep(1);
+      initSmartGuidance();
 
       // Show animated onboarding theater on first visit
       try {
