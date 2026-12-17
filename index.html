@@ -1097,8 +1097,13 @@
     .doc-p {
       margin: 0 0 9px;
       font-size: 13.5px;
-      white-space: pre-wrap;
+      white-space: normal;
       text-align: justify;
+      text-justify: inter-character;
+      line-break: strict;
+      hanging-punctuation: allow-end;
+      orphans: 3;
+      widows: 3;
     }
     .doc-empty {
       color: #94a3b8;
@@ -1227,11 +1232,17 @@
       margin-bottom: 3px;
     }
     .doc-reflect-body {
-      font-size: 12.8px;
-      margin: 0;
-      white-space: pre-wrap;
+      font-size: 13px;
+      margin: 0 0 7px;
+      white-space: normal;
       text-align: justify;
+      text-justify: inter-character;
+      line-break: strict;
+      hanging-punctuation: allow-end;
+      orphans: 3;
+      widows: 3;
     }
+    .doc-reflect-body:last-child { margin-bottom: 0; }
 
     .doc-footer {
       margin-top: 24px;
@@ -2725,40 +2736,100 @@
       box-shadow: 0 4px 12px rgba(21, 128, 61, 0.18);
     }
 
-    /* Professor-Grade Reading Comfort: 2-char first-line indent + Justified alignment */
+    /* V28 Professor-Grade Traditional Chinese Typography: Flush Justify + Strict CJK Line-Break */
     .a4-paper {
       color: #262626;
-      font-size: 14.5px;
+      font-size: 14.2px;
       line-height: 1.82;
       letter-spacing: 0.015em;
+      font-kerning: normal;
+      line-break: strict;
     }
-    .doc-p,
-    .doc-abstract-box p,
-    .doc-reflect-body,
-    .doc-auth-box .doc-p {
+    .a4-paper .doc-p,
+    .a4-paper .doc-abstract-box p,
+    .a4-paper .doc-reflect-body,
+    .a4-paper .doc-auth-box .doc-p {
       text-indent: 2em;
       text-align: justify;
-      text-justify: inter-ideograph;
-      line-height: 1.82;
+      text-justify: inter-character;
+      white-space: normal;
+      line-height: 1.84;
+      line-break: strict;
+      hanging-punctuation: allow-end;
+      overflow-wrap: break-word;
+      word-break: normal;
+      hyphens: none;
+      orphans: 3;
+      widows: 3;
       color: #262626;
       margin: 0 0 9px 0;
     }
-    .doc-p.doc-empty,
-    .doc-abstract-box p.doc-empty {
+    .a4-paper .doc-p.doc-empty,
+    .a4-paper .doc-abstract-box p.doc-empty,
+    .a4-paper .doc-reflect-body.doc-empty {
       text-indent: 0;
       text-align: left;
     }
-    .doc-ul li {
+    .a4-paper .doc-list,
+    .a4-paper .doc-ul {
+      margin: 4px 0 10px;
+      padding-left: 1.4em;
+    }
+    .a4-paper .doc-list li,
+    .a4-paper .doc-ul li {
+      text-indent: 0;
       text-align: justify;
-      text-justify: inter-ideograph;
-      line-height: 1.78;
+      text-justify: inter-character;
+      line-height: 1.82;
+      line-break: strict;
+      hanging-punctuation: allow-end;
+      overflow-wrap: break-word;
+      margin-bottom: 6px;
       color: #262626;
     }
-    .doc-step-text {
+    .a4-paper .doc-list li:last-child,
+    .a4-paper .doc-ul li:last-child { margin-bottom: 0; }
+    .a4-paper .doc-step-text {
+      text-indent: 0;
       text-align: justify;
-      text-justify: inter-ideograph;
-      line-height: 1.75;
+      text-justify: inter-character;
+      line-height: 1.78;
+      line-break: strict;
+      hanging-punctuation: allow-end;
+      overflow-wrap: break-word;
       color: #262626;
+    }
+    .a4-paper .doc-table td:last-child,
+    .a4-paper .doc-ref-box {
+      text-align: justify;
+      text-justify: inter-character;
+      line-height: 1.75;
+      line-break: strict;
+      hanging-punctuation: allow-end;
+      overflow-wrap: break-word;
+    }
+    .a4-paper .doc-table .doc-code {
+      display: block;
+      text-align: left;
+      white-space: pre-wrap;
+      word-break: break-all;
+      line-height: 1.58;
+      padding: 5px 8px;
+      border-radius: 4px;
+      font-size: 11.2px;
+    }
+    .a4-paper .doc-appendix-cap {
+      text-align: justify;
+      text-justify: inter-character;
+      line-height: 1.65;
+      line-break: strict;
+    }
+    textarea.inp-f-code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      min-height: 54px;
+      resize: vertical;
     }
 
     /* Colored Vector Section Emblems in Portfolio Output */
@@ -6910,7 +6981,7 @@
         '自主學習',
         '資料整理與分析',
         '系統拆解思維',
-        '批判檢核與除錯'
+        '批判思考與資訊除錯'
       ];
 
       const CURRICULUM_DOMAINS = [
@@ -7043,7 +7114,7 @@
             '樞紐分析表管理',
             '樞紐分析圖動態視覺化'
           ],
-          selectedCompetencies: ['問題解決', '邏輯推理', '自主學習', '資料整理與分析', '批判檢核與除錯'],
+          selectedCompetencies: ['問題解決', '邏輯推理', '自主學習', '資料整理與分析', '批判思考與資訊除錯'],
           title: '從只會按加總到看懂資料邏輯：我的 Excel 進階學習與成長筆記',
           subtitle: '從日常表格整理到函數解題與圖表分析——我的 Excel 實作筆記與成長歷程',
           school: '臺北市立永春高級中學',
@@ -7186,13 +7257,23 @@
           .replace(/'/g, '&#39;');
       }
 
-      function formatLinesToHtml(text, fallback) {
+      function polishZhText(str) {
+        return String(str || '')
+          .replace(/[ \t]+([，。、；：！？）」』】》])/g, '$1')
+          .replace(/([（「『【《])[ \t]+/g, '$1')
+          .replace(/([，。、；：！？）」』】》])[ \t]+([（「『【《])/g, '$1$2')
+          .replace(/[ \t]{2,}/g, ' ')
+          .trim();
+      }
+
+      function formatLinesToHtml(text, fallback, clsName) {
+        const cls = clsName || 'doc-p';
         const trimmed = (text || '').trim();
         if (!trimmed) {
-          return '<p class="doc-p doc-empty">' + escapeHtml(fallback) + '</p>';
+          return '<p class="' + cls + ' doc-empty">' + escapeHtml(fallback) + '</p>';
         }
-        return trimmed.split(/\n+/).map(line =>
-          '<p class="doc-p">' + escapeHtml(line) + '</p>'
+        return trimmed.split(/\n+/).map(line => line.trim()).filter(Boolean).map(line =>
+          '<p class="' + cls + '">' + escapeHtml(polishZhText(line)) + '</p>'
         ).join('');
       }
 
@@ -7201,7 +7282,7 @@
         if (!trimmed) {
           return '<p class="doc-p doc-empty">' + escapeHtml(fallback) + '</p>';
         }
-        const lines = trimmed.split(/\n+/).map(l => l.replace(/^\s*(?:[-•*]|\d+[.、)])\s*/, '').trim()).filter(Boolean);
+        const lines = trimmed.split(/\n+/).map(l => polishZhText(l.replace(/^\s*(?:[-•*]|\d+[.、)])\s*/, ''))).filter(Boolean);
         return '<ul class="doc-list">' + lines.map(l => '<li>' + escapeHtml(l) + '</li>').join('') + '</ul>';
       }
 
@@ -7394,13 +7475,13 @@
         const linesToP = (txt) => {
           const t = (txt || '').trim();
           if (!t) return '';
-          return t.split(/\n+/).map(l => '<p style="margin:4pt 0 6pt;line-height:1.78;text-indent:22pt;text-align:justify;color:#262626;">' + escapeHtml(l) + '</p>').join('');
+          return t.split(/\n+/).map(l => '<p style="margin:4pt 0 6pt;line-height:1.78;text-indent:22pt;text-align:justify;text-justify:inter-ideograph;color:#262626;">' + escapeHtml(polishZhText(l)) + '</p>').join('');
         };
         const linesToUl = (txt) => {
           const t = (txt || '').trim();
           if (!t) return '';
           const items = t.split(/\n+/).map(l => l.replace(/^\s*(?:[-•*]|\d+[.、)])\s*/, '').trim()).filter(Boolean);
-          return '<ul style="margin:4pt 0 6pt 18pt;padding:0;">' + items.map(i => '<li style="margin:2pt 0;line-height:1.55;">' + escapeHtml(i) + '</li>').join('') + '</ul>';
+          return '<ul style="margin:4pt 0 6pt 18pt;padding:0;">' + items.map(i => '<li style="margin:3pt 0;line-height:1.72;text-align:justify;text-justify:inter-ideograph;color:#262626;">' + escapeHtml(polishZhText(i)) + '</li>').join('') + '</ul>';
         };
 
         const hasAuth = state.teacherGuide.trim() || state.goals.trim();
@@ -7465,7 +7546,7 @@
               formulaRows.map(f =>
                 '<tr><td><strong>' + escapeHtml(f.name || '-') + '</strong></td>' +
                 '<td><span class="code">' + escapeHtml(f.formula || '-') + '</span></td>' +
-                '<td>' + escapeHtml(f.purpose || '-') + '</td></tr>'
+                '<td>' + escapeHtml(polishZhText(f.purpose) || '-') + '</td></tr>'
               ).join('') + '</tbody></table>'
             : '') +
 
@@ -7710,7 +7791,7 @@
                 : '') +
             '</div>' +
             '<div style="margin-bottom:6px;"><input type="text" class="inp-f-name" data-fid="' + escapeHtml(item.id) + '" placeholder="單元或技巧名稱（例：進階條件式格式—整列自動變色）" value="' + escapeHtml(item.name) + '"></div>' +
-            '<div style="margin-bottom:6px;"><input type="text" class="inp-f-code" data-fid="' + escapeHtml(item.id) + '" placeholder="我的操作步驟或公式（例：選取 A2:F50 → 新增規則 → =$F2<60）" value="' + escapeHtml(item.formula) + '"></div>' +
+            '<div style="margin-bottom:6px;"><textarea class="inp-f-code" rows="2" data-fid="' + escapeHtml(item.id) + '" placeholder="我的操作步驟或公式（例：選取 A2:F50 → 新增規則 → =$F2<60，支援長巢狀公式換行檢視）">' + escapeHtml(item.formula) + '</textarea></div>' +
             '<div><input type="text" class="inp-f-purpose" data-fid="' + escapeHtml(item.id) + '" placeholder="給自己的重點提醒（例：要鎖欄不鎖列，不然整張表會歪掉）" value="' + escapeHtml(item.purpose) + '"></div>' +
           '</div>'
         ).join('');
@@ -7872,7 +7953,7 @@
       }
 
       function buildSkillChartSvg() {
-        const w = 640, h = 210, left = 186, right = 42, top = 26, rowH = 32;
+        const w = 640, h = 216, left = 180, right = 44, top = 28, rowH = 33;
         const chartW = w - left - right;
         const activeTpl = TEMPLATES.find(t => t.id === state.theme) || TEMPLATES[0];
         const primary = activeTpl.c2;
@@ -7883,7 +7964,7 @@
           const bW = Math.max(4, (s.before / 5) * chartW);
           const aW = Math.max(4, (s.after / 5) * chartW);
           rows +=
-            '<text x="' + (left - 10) + '" y="' + (y + 15) + '" text-anchor="end" font-size="11.5" fill="#1f2937" font-family="Microsoft JhengHei, sans-serif">' + escapeHtml(s.label) + '</text>' +
+            '<text x="12" y="' + (y + 15) + '" text-anchor="start" font-size="11.8" font-weight="600" fill="#1f2937" font-family="Microsoft JhengHei, sans-serif">' + escapeHtml(s.label) + '</text>' +
             '<rect x="' + left + '" y="' + y + '" width="' + chartW + '" height="19" fill="#f1f5f9" rx="3"></rect>' +
             '<rect x="' + left + '" y="' + (y + 10) + '" width="' + bW.toFixed(1) + '" height="8" fill="#cbd5e1" rx="2"></rect>' +
             '<rect x="' + left + '" y="' + (y + 1) + '" width="' + aW.toFixed(1) + '" height="8" fill="' + primary + '" rx="2"></rect>' +
@@ -7969,7 +8050,7 @@
               '<span class="doc-sec-ico">' + DOC_ICONS.abstract + '</span><span class="doc-abstract-title">摘要</span>' +
             '</div>' +
             (state.docAbstract.trim()
-              ? '<p>' + escapeHtml(state.docAbstract.trim()) + '</p>'
+              ? '<p>' + escapeHtml(polishZhText(state.docAbstract)) + '</p>'
               : '<p class="doc-empty">（尚未填寫摘要：可於左側步驟 2 簡要說明本份成果的主題與學習收穫）</p>') +
           '</div>' +
 
@@ -8011,7 +8092,7 @@
               formulaRows.map(f =>
                 '<tr><td><strong>' + escapeHtml(f.name || '-') + '</strong></td>' +
                 '<td><span class="doc-code">' + escapeHtml(f.formula || '-') + '</span></td>' +
-                '<td>' + escapeHtml(f.purpose || '-') + '</td></tr>'
+                '<td>' + escapeHtml(polishZhText(f.purpose) || '-') + '</td></tr>'
               ).join('') +
               '</tbody></table>'
             : '') +
@@ -8029,8 +8110,8 @@
                   '<div class="doc-step-badge">' + (i + 1) + '</div>' +
                   '<div>' +
                     '<div class="doc-step-title">' + escapeHtml(t.problem || '實作問題紀錄') + '</div>' +
-                    (t.diagnosis ? '<p class="doc-step-text"><strong>原因分析：</strong>' + escapeHtml(t.diagnosis) + '</p>' : '') +
-                    (t.solution ? '<p class="doc-step-text"><strong>解決方式：</strong>' + escapeHtml(t.solution) + '</p>' : '') +
+                    (t.diagnosis ? '<p class="doc-step-text"><strong>原因分析：</strong>' + escapeHtml(polishZhText(t.diagnosis)) + '</p>' : '') +
+                    (t.solution ? '<p class="doc-step-text"><strong>解決方式：</strong>' + escapeHtml(polishZhText(t.solution)) + '</p>' : '') +
                   '</div>' +
                 '</div>'
               ).join('')
@@ -8044,15 +8125,15 @@
           '<div class="doc-reflect-grid' + (hasReflectAny ? '' : ' print-hide-empty') + '">' +
             '<div class="doc-reflect-box' + (state.reflectMethod.trim() ? '' : ' print-hide-empty') + '">' +
               '<div class="doc-reflect-label">學習方法與收穫</div>' +
-              '<p class="doc-reflect-body">' + (state.reflectMethod.trim() ? escapeHtml(state.reflectMethod.trim()) : '<span class="doc-empty">（可於左側步驟 4 填寫）</span>') + '</p>' +
+              formatLinesToHtml(state.reflectMethod, '（可於左側步驟 4 填寫）', 'doc-reflect-body') +
             '</div>' +
             '<div class="doc-reflect-box' + (state.reflectGrowth.trim() ? '' : ' print-hide-empty') + '">' +
               '<div class="doc-reflect-label">突破與能力轉變</div>' +
-              '<p class="doc-reflect-body">' + (state.reflectGrowth.trim() ? escapeHtml(state.reflectGrowth.trim()) : '<span class="doc-empty">（可於左側步驟 4 填寫）</span>') + '</p>' +
+              formatLinesToHtml(state.reflectGrowth, '（可於左側步驟 4 填寫）', 'doc-reflect-body') +
             '</div>' +
             '<div class="doc-reflect-box' + (state.reflection.trim() ? '' : ' print-hide-empty') + '">' +
               '<div class="doc-reflect-label">延伸思考與未來應用</div>' +
-              '<p class="doc-reflect-body">' + (state.reflection.trim() ? escapeHtml(state.reflection.trim()) : '<span class="doc-empty">（可於左側步驟 4 填寫）</span>') + '</p>' +
+              formatLinesToHtml(state.reflection, '（可於左側步驟 4 填寫）', 'doc-reflect-body') +
             '</div>' +
           '</div>' +
 
@@ -8848,10 +8929,21 @@
 
       function estimatePageCount() {
         const paper = document.getElementById('a4Paper');
-        let px = paper ? paper.scrollHeight : 1400;
-        // Standard printable A4 height ~ 1020px per page after margins
-        const pages = Math.max(1, Math.ceil(px / 1060));
-        return pages;
+        if (paper && paper.scrollHeight > 200) {
+          return Math.max(1, Math.ceil(paper.scrollHeight / 1020));
+        }
+        // Fallback content-based estimate when A4 preview pane is hidden in single-column write mode
+        const textChars = [
+          state.docAbstract, state.motivation, state.process, state.teacherGuide,
+          state.goals, state.projectIntro, state.insights, state.reflectMethod,
+          state.reflectGrowth, state.reflection, state.references
+        ].reduce((acc, s) => acc + (s || '').trim().length, 0);
+        const fCount = (state.formulas || []).filter(f => f.name.trim() || f.formula.trim()).length;
+        const tCount = (state.troubles || []).filter(t => t.problem.trim() || t.solution.trim()).length;
+        const imgCount = (state.images || []).length;
+        const attCount = (state.attachments || []).length;
+        const est = 1.25 + (textChars / 680) + (fCount * 0.22) + (tCount * 0.26) + (imgCount * 0.48) + (attCount * 0.45);
+        return Math.max(1, Math.round(est));
       }
 
       function updatePageMeters() {
@@ -9147,7 +9239,7 @@
         const selected = Array.isArray(state.selectedUnits) ? state.selectedUnits : [];
         const colors = ['#15803d', '#2563eb', '#d97706', '#7c3aed'];
         const softs = ['#dcfce7', '#dbeafe', '#fef3c7', '#ede9fe'];
-        const w = 640, h = 175, left = 215, right = 68, barArea = w - left - right - 38;
+        const w = 640, h = 178, left = 196, right = 72, barArea = w - left - right - 36;
         const rows = CURRICULUM_DOMAINS.map((g, idx) => {
           const total = g.units.length || 1;
           const cnt = g.units.filter(u => selected.includes(u)).length;
@@ -9155,7 +9247,7 @@
           const y = 34 + idx * 34;
           const barW = Math.max(cnt > 0 ? 14 : 0, Math.round((cnt / total) * barArea));
           const shortName = g.domain.replace(/^領域[一二三四]｜/, '');
-          return '<text x="' + (left - 12) + '" y="' + (y + 15) + '" text-anchor="end" font-size="11.5" font-weight="700" fill="#334155">' + escapeHtml(shortName) + '</text>' +
+          return '<text x="16" y="' + (y + 15) + '" text-anchor="start" font-size="11.5" font-weight="700" fill="#334155">' + escapeHtml(shortName) + '</text>' +
                  '<rect x="' + left + '" y="' + (y + 3) + '" width="' + barArea + '" height="16" rx="8" fill="' + softs[idx % 4] + '"/>' +
                  (barW > 0 ? '<rect x="' + left + '" y="' + (y + 3) + '" width="' + barW + '" height="16" rx="8" fill="' + colors[idx % 4] + '"/>' : '') +
                  '<text x="' + (left + barArea + 10) + '" y="' + (y + 15) + '" font-size="11" font-weight="700" fill="#475569">' + cnt + '/' + total + ' 單元 (' + pct + '%)</text>';
@@ -9679,7 +9771,7 @@
         '邏輯推理': '透過拆解 IF／AND／OR 與 VLOOKUP 的條件順序，我體會到只要先把邏輯想清楚，複雜的表格也能自動算出正確答案。',
         '資料整理與分析': '我學會先清理資料與設定資料驗證，再用 FILTER、SORT 與樞紐分析表快速看出數據背後的規律。',
         '自主學習': '除了上課跟著操作，我也養成把容易忘記的步驟改寫成白話口訣、課後不看筆記自己重做一次的習慣。',
-        '批判檢核與除錯': '看到結果跟預期不一樣時，我會主動用公式稽核反推哪一格出錯，養成對數據結果保持警覺的習慣。',
+        '批判思考與資訊除錯': '看到結果跟預期不一樣時，我會主動用公式稽核反推哪一格出錯，養成對數據結果保持警覺的習慣。',
         '工具應用與遷移': '這學期學到的 COUNTIFS、VLOOKUP 與動態圖表不只是課堂作業，也能直接拿來幫社團管帳或整理問卷。'
       };
       function renderCompEvidenceLinker() {
