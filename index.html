@@ -3850,11 +3850,24 @@
       display: none !important;
     }
     .workspace[data-layout-mode="write"] .editor-pane {
-      max-width: 920px;
-      width: 100%;
+      max-width: none;
+      width: 96%;
       margin: 0 auto;
       border-right: none !important;
       box-shadow: 0 0 28px rgba(15, 23, 42, 0.05);
+    }
+    .workspace[data-layout-mode="write"] .editor-scroll {
+      padding: 18px clamp(14px, 2.4vw, 36px) 32px;
+    }
+    .workspace[data-layout-mode="write"] .kewi-comic-grid-2,
+    .workspace[data-layout-mode="write"] .kewi-comic-grid-3 {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    @media (max-width: 640px) {
+      .workspace[data-layout-mode="write"] .editor-pane {
+        width: 100%;
+      }
     }
     .workspace[data-layout-mode="preview"] {
       grid-template-columns: 1fr !important;
