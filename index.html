@@ -15,7 +15,7 @@
       --ui-primary: #107c41;
       --ui-primary-dark: #0b572d;
       --ui-danger: #dc2626;
-      --font-sans: "Microsoft JhengHei", "微軟正黑體", "Segoe UI", "PingFang TC", "Noto Sans TC", sans-serif;
+      --font-sans: "Microsoft JhengHei UI", "Microsoft JhengHei", "微軟正黑體", "PingFang TC", "Noto Sans TC", "Segoe UI", sans-serif;
       --font-serif: "DFKai-SB", "標楷體", "PMingLiU", "新細明體", "Microsoft JhengHei", serif;
       --font-mono: "Consolas", "Courier New", "Microsoft JhengHei", monospace;
     }
@@ -28,7 +28,8 @@
       font-family: var(--font-sans);
       background: var(--ui-bg);
       color: var(--ui-text);
-      -webkit-font-smoothing: antialiased;
+      -webkit-font-smoothing: auto;
+      text-rendering: optimizeSpeed;
     }
 
     /* ==================== APP HEADER ==================== */
@@ -4756,6 +4757,83 @@
         margin-left: 0 !important;
       }
     }
+
+  
+    /* === v23: Crisp ClearType Chinese Rendering + True Full-UI A-/A/A+ Scaling === */
+    body, .app-header, .comfort-bar, .editor-pane, .modal-card, .modal {
+      -webkit-font-smoothing: auto;
+      font-synthesis-weight: none;
+    }
+    /* Prefer native 700 bold over faux-bold 800 on CJK UI labels to eliminate fuzzy strokes */
+    .brand-title, .step-heading, .field-label, .kewi-comic-title, .btn, .step-tab, .preset-title, .warmup-title {
+      font-weight: 700;
+    }
+
+    /* Full-UI A+ (ui-fs-lg) scaling across Header, Comfort Bar, Step Nav, Cards, Chips, Modals & Footer */
+    body.ui-fs-lg .app-header .brand-title { font-size: 17px; }
+    body.ui-fs-lg .app-header .privacy-badge { font-size: 13px; }
+    body.ui-fs-lg .app-header .btn { font-size: 14.5px; padding: 8px 13px; }
+    body.ui-fs-lg .comfort-bar .layout-btn,
+    body.ui-fs-lg .comfort-bar .fs-btn,
+    body.ui-fs-lg .comfort-bar .snap-btn,
+    body.ui-fs-lg .comfort-bar .autosave-pill,
+    body.ui-fs-lg .comfort-bar .pet-bar-pill { font-size: 13.5px; }
+    body.ui-fs-lg .editor-pane .step-tab { font-size: 14px; padding: 9px 8px; }
+    body.ui-fs-lg .editor-pane .step-tab small,
+    body.ui-fs-lg .editor-pane .step-time-tag { font-size: 12px; }
+    body.ui-fs-lg .editor-pane .step-heading { font-size: 22px; }
+    body.ui-fs-lg .editor-pane .step-desc,
+    body.ui-fs-lg .editor-pane .coach-box,
+    body.ui-fs-lg .editor-pane .field-hint,
+    body.ui-fs-lg .editor-pane .encourage-text,
+    body.ui-fs-lg .editor-pane .companion-text,
+    body.ui-fs-lg .editor-pane .privacy-note,
+    body.ui-fs-lg .editor-pane .kewi-whisper { font-size: 16.5px; line-height: 1.78; }
+    body.ui-fs-lg .editor-pane .badge-strip,
+    body.ui-fs-lg .editor-pane .badge-pill,
+    body.ui-fs-lg .editor-pane .companion-name,
+    body.ui-fs-lg .editor-pane .progress-pill { font-size: 13.5px; }
+    body.ui-fs-lg .editor-pane .warmup-title,
+    body.ui-fs-lg .editor-pane .preset-title,
+    body.ui-fs-lg .editor-pane .kewi-comic-title,
+    body.ui-fs-lg .editor-pane .kewi-toolbox summary { font-size: 16px; }
+    body.ui-fs-lg .editor-pane .warmup-sub,
+    body.ui-fs-lg .editor-pane .preset-desc,
+    body.ui-fs-lg .editor-pane .domain-label,
+    body.ui-fs-lg .editor-pane .kewi-comic-hint,
+    body.ui-fs-lg .editor-pane .kewi-comic-badge,
+    body.ui-fs-lg .editor-pane .kewi-comic-toggle { font-size: 14px; }
+    body.ui-fs-lg .editor-pane .preset-badge { font-size: 12.5px; }
+    body.ui-fs-lg .editor-pane .warmup-btn,
+    body.ui-fs-lg .editor-pane .unit-chip,
+    body.ui-fs-lg .editor-pane .chip,
+    body.ui-fs-lg .editor-pane .fn-pill,
+    body.ui-fs-lg .editor-pane .starter-chip,
+    body.ui-fs-lg .editor-pane .spark-chip,
+    body.ui-fs-lg .editor-pane .match-tile,
+    body.ui-fs-lg .editor-pane .puzzle-tile { font-size: 14.5px; padding: 8px 13px; }
+    body.ui-fs-lg .editor-pane .btn,
+    body.ui-fs-lg .editor-footer .btn,
+    body.ui-fs-lg #stepIndicator { font-size: 15px; }
+    body.ui-fs-lg .editor-pane .score-card,
+    body.ui-fs-lg .editor-pane .orig-meter-card,
+    body.ui-fs-lg .editor-pane .upload-steps-card,
+    body.ui-fs-lg .editor-pane .item-card { font-size: 15.5px; }
+    body.ui-fs-lg .modal-card,
+    body.ui-fs-lg .modal { font-size: 16px; }
+
+    /* Proportional comfortable bump for A 舒適 (ui-fs-md) on small micro-labels too */
+    body.ui-fs-md .editor-pane .step-tab { font-size: 12.5px; }
+    body.ui-fs-md .editor-pane .warmup-title,
+    body.ui-fs-md .editor-pane .preset-title,
+    body.ui-fs-md .editor-pane .kewi-comic-title,
+    body.ui-fs-md .editor-pane .kewi-toolbox summary { font-size: 14.5px; }
+    body.ui-fs-md .editor-pane .warmup-sub,
+    body.ui-fs-md .editor-pane .preset-desc,
+    body.ui-fs-md .editor-pane .unit-chip,
+    body.ui-fs-md .editor-pane .starter-chip,
+    body.ui-fs-md .editor-pane .spark-chip,
+    body.ui-fs-md .editor-pane .match-tile { font-size: 13.5px; }
 
   </style>
 </head>
