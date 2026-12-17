@@ -4835,6 +4835,86 @@
     body.ui-fs-md .editor-pane .spark-chip,
     body.ui-fs-md .editor-pane .match-tile { font-size: 13.5px; }
 
+  
+    /* === v24: True 100% Full-UI Uniform Zoom Scaling + Active Step Pace Contrast + Unified Warm Eye-Care === */
+    /* Fix invisible white-on-light .step-pace badge on active step tab */
+    .step-tab.active .step-pace {
+      background: #dcfce7 !important;
+      color: #14532d !important;
+      border: 1px solid #86efac !important;
+      font-weight: 700 !important;
+    }
+
+    /* Reset earlier partial font-size overrides so zoom scales everything cleanly with proper heading hierarchy */
+    body.ui-fs-md .editor-pane .step-heading,
+    body.ui-fs-lg .editor-pane .step-heading {
+      font-size: 20px !important;
+    }
+    body.ui-fs-md .editor-pane .field-label,
+    body.ui-fs-lg .editor-pane .field-label {
+      font-size: 15px !important;
+    }
+
+    /* True 100% uniform vector scaling across ALL UI components (header, comfort bar, editor, comics, games, step 5 cards, modals) */
+    body.ui-fs-md .app-header,
+    body.ui-fs-md .comfort-bar,
+    body.ui-fs-md .editor-pane,
+    body.ui-fs-md .modal-card,
+    body.ui-fs-md .modal {
+      zoom: 1.06;
+    }
+    body.ui-fs-lg .app-header,
+    body.ui-fs-lg .comfort-bar,
+    body.ui-fs-lg .editor-pane,
+    body.ui-fs-lg .modal-card,
+    body.ui-fs-lg .modal {
+      zoom: 1.15;
+    }
+    /* Keep mobile zoom safe with zero horizontal overflow */
+    @media (max-width: 640px) {
+      body.ui-fs-md .app-header,
+      body.ui-fs-md .comfort-bar,
+      body.ui-fs-md .editor-pane,
+      body.ui-fs-md .modal-card,
+      body.ui-fs-md .modal {
+        zoom: 1.02;
+      }
+      body.ui-fs-lg .app-header,
+      body.ui-fs-lg .comfort-bar,
+      body.ui-fs-lg .editor-pane,
+      body.ui-fs-lg .modal-card,
+      body.ui-fs-lg .modal {
+        zoom: 1.06;
+      }
+    }
+    /* Strictly never zoom preview A4 paper or print output */
+    .preview-pane, #a4Paper {
+      zoom: 1 !important;
+    }
+    @media print {
+      .app-header, .comfort-bar, .editor-pane, .modal-card, .modal, .preview-pane, #a4Paper {
+        zoom: 1 !important;
+      }
+    }
+
+    /* Unified Warm Eye-Care across upload boxes, modals, and preview backdrop (A4 paper stays pure print white) */
+    body.eye-care .upload-box,
+    body.eye-care .attach-box {
+      background: #fffdf5 !important;
+      border-color: #d6cbb5 !important;
+    }
+    body.eye-care .modal-card,
+    body.eye-care .modal {
+      background: #fffdf7 !important;
+      border-color: #dfd5c0 !important;
+    }
+    body.eye-care .preview-pane {
+      background: #e9e2d3 !important;
+    }
+    body.eye-care .workspace[data-layout-mode="write"] {
+      background: #f3ede0 !important;
+    }
+
   </style>
 </head>
 <body>
@@ -5049,7 +5129,7 @@
 
           <div class="field-group">
             <label class="field-label" for="inpSubtitle">副標題（說明修課資訊）</label>
-            <input type="text" id="inpSubtitle" placeholder="例：臺北市立永春高級中學「Microsoft Excel 從入門到進階」課程學習成果">
+            <input type="text" id="inpSubtitle" placeholder="例：從日常表格整理到函數解題與圖表分析——我的 Excel 實作筆記與成長歷程">
           </div>
 
           <div class="field-row-2 field-group">
@@ -5070,7 +5150,7 @@
             </div>
             <div>
               <label class="field-label" for="inpTeacher">授課老師</label>
-              <input type="text" id="inpTeacher" placeholder="例：林老師">
+              <input type="text" id="inpTeacher" placeholder="例：郭老師">
             </div>
           </div>
 
@@ -6564,7 +6644,7 @@
           ],
           selectedCompetencies: ['問題解決', '邏輯推理', '自主學習'],
           title: '',
-          subtitle: '臺北市立永春高級中學「Microsoft Excel 從入門到進階」課程學習成果',
+          subtitle: '從日常表格整理到函數解題與圖表分析——我的 Excel 實作筆記與成長歷程',
           school: '臺北市立永春高級中學',
           classSeat: '',
           name: '',
@@ -6619,11 +6699,11 @@
           ],
           selectedCompetencies: ['問題解決', '邏輯推理', '自主學習', '資料整理與分析', '批判檢核與除錯'],
           title: '從只會按加總到看懂資料邏輯：我的 Excel 進階學習與成長筆記',
-          subtitle: '臺北市立永春高級中學「Microsoft Excel 從入門到進階」課程學習成果',
+          subtitle: '從日常表格整理到函數解題與圖表分析——我的 Excel 實作筆記與成長歷程',
           school: '臺北市立永春高級中學',
           classSeat: '1年13班50號',
           name: '奇異果',
-          teacher: '林老師',
+          teacher: '郭老師',
           semester: '115 學年度第 1 學期',
           course: 'Microsoft Excel 從入門到進階',
           courseAttr: '選修2學分',
@@ -7365,7 +7445,7 @@
                 ? '<button type="button" class="btn btn-danger-outline btn-sm btn-del-trouble" data-tid="' + escapeHtml(t.id) + '">移除</button>'
                 : '') +
             '</div>' +
-            '<div class="star-hint-bar"><strong>因果拆解引導：</strong> 看到什麼錯誤 ➝ 先猜什麼原因 ➝ 怎麼驗證修正 ➝ 下次避免口訣</div>' +
+            '<div class="star-hint-bar"><strong>因果拆解引導：</strong> 看到什麼錯誤 → 先猜什麼原因 → 怎麼驗證修正 → 下次避免口訣</div>' +
             '<div style="margin-bottom:6px;"><input type="text" class="inp-t-prob" data-tid="' + escapeHtml(t.id) + '" placeholder="1. 情境：當時看到什麼錯誤或卡住？（例：公式往下拉全部變 #N/A）" value="' + escapeHtml(t.problem) + '"></div>' +
             '<div style="margin-bottom:6px;"><input type="text" class="inp-t-diag" data-tid="' + escapeHtml(t.id) + '" placeholder="2. 後來發現是什麼原因？（例：忘記按 F4 鎖定對照表範圍）" value="' + escapeHtml(t.diagnosis) + '"></div>' +
             '<div><input type="text" class="inp-t-sol" data-tid="' + escapeHtml(t.id) + '" placeholder="3. 怎麼解決與提醒自己的口訣？（例：加上 $ 鎖定並善用公式稽核）" value="' + escapeHtml(t.solution) + '"></div>' +
@@ -9109,8 +9189,8 @@
       setTimeout(checkReflectionCliches, 150);
 
       // ==================== V13 SCHOLAR MODULES, ACCESSIBILITY & SNAPSHOT PROTECTION ====================
-      const UI_FS_KEY = 'excel_portfolio_ui_fs';
-      const EYE_CARE_KEY = 'excel_portfolio_eye_care';
+      const UI_FS_KEY = 'excel_portfolio_ui_fs_v24';
+      const EYE_CARE_KEY = 'excel_portfolio_eye_care_v24';
       const SNAPSHOT_KEY = 'excel_portfolio_snapshot_v13';
       let hasSessionEdits = false;
 
@@ -9142,8 +9222,9 @@
         showToast(next ? '已開啟護眼暖底模式，長時間寫作更舒服！' : '已恢復預設清爽白底');
       });
       try {
-        applyUiFontSize(localStorage.getItem(UI_FS_KEY) || 'md');
-        applyEyeCare(localStorage.getItem(EYE_CARE_KEY) === '1');
+        applyUiFontSize(localStorage.getItem(UI_FS_KEY) || 'lg');
+        var savedEye = localStorage.getItem(EYE_CARE_KEY);
+        applyEyeCare(savedEye === null ? true : savedEye === '1');
       } catch (e) {}
 
       // 2. Enhanced Auto-Save Status Pill & Manual Snapshot Undo
