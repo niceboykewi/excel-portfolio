@@ -11149,7 +11149,7 @@
         function hasAnyTrouble() {
           if (typeof state !== 'undefined' && Array.isArray(state.troubles)) {
             return state.troubles.some(function(t) {
-              return ((t.issue || '').trim().length >= 4) && ((t.solution || '').trim().length >= 4);
+              return ((t.problem || '').trim().length >= 4) && (((t.solution || '').trim().length >= 4) || ((t.diagnosis || '').trim().length >= 4));
             });
           }
           return false;
