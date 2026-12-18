@@ -2008,6 +2008,27 @@
     @page {
       size: A4;
       margin: 14mm 14mm 16mm;
+      @bottom-right {
+        content: "第 " counter(page) " / " counter(pages) " 頁";
+        font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+        font-size: 9pt;
+        color: #64748b;
+      }
+    }
+    @media print {
+      .doc-appendix-grid {
+        display: block !important;
+      }
+      .doc-appendix-card {
+        margin-bottom: 12px !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      .doc-appendix-card img {
+        max-height: 440px !important;
+        width: auto !important;
+        max-width: 100% !important;
+      }
     }
     @media print {
       html, body {
@@ -5605,7 +5626,7 @@
           <div class="field-group">
             <div class="field-label-bar">
               <label class="field-label" for="inpAbstract">
-                <span class="field-status-dot todo" id="dotAbstract">•</span>一、作品摘要（30 秒重點導讀）
+                <span class="field-status-dot todo" id="dotAbstract">•</span>一、作品摘要（用 3 句話快速介紹這份成果）
                 <button type="button" class="tip-trigger" data-tip-title="摘要跟百字簡述差在哪？" data-tip="摘要放在 PDF 內文第一頁，可以寫 3–5 句話（約 120–200 字），用 5W1H 講清楚「哪門課、挑了哪些單元、用什麼方法學、培養了什麼能力」。不知道怎麼開頭？點下方起手式膠囊！">?</button>
               </label>
               <button type="button" class="btn btn-outline btn-sm" id="btnSampleAbstract">套用白話範例</button>
@@ -5661,7 +5682,7 @@
       <text x="14" y="144" font-size="11.5" font-weight="800" fill="#8f5b1e" font-family="Microsoft JhengHei, PingFang TC, sans-serif">👉 寫在【二、修課起點與動機】</text>
     </svg>
               </button>
-              <button type="button" class="kewi-comic-panel" data-jump-target="inpProcess" title="點我直接填寫：三、單元關聯性與學期成長脈絡">
+              <button type="button" class="kewi-comic-panel" data-jump-target="inpProcess" title="點我直接填寫：三、這學期學的單元怎麼串起來？（從入門到進階的脈絡）">
                 <svg viewBox="0 0 320 154" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="🗺️ 路線圖：三階段怎麼串？：「先整理資料→再學公式→最後做樞紐與圖表！」">
       <defs>
         <clipPath id="kewiClipC1B"><circle cx="48" cy="84" r="28"/></clipPath>
@@ -5696,7 +5717,7 @@
           <div class="field-group">
             <div class="field-label-bar">
               <label class="field-label" for="inpMotivation">
-                <span class="field-status-dot todo" id="dotMotivation">•</span>二、修課起點與動機（交代作品脈絡）
+                <span class="field-status-dot todo" id="dotMotivation">•</span>二、當初為什麼想選這門課？（修課起點與動機）
                 <button type="button" class="tip-trigger" data-tip-title="這邊該寫什麼？" data-tip="聊聊你上這門課「以前」的真實程度（例如國中只會打表格或按加總），以及為什麼高一想選這門課。真實的起點才能襯托後面的進步！">?</button>
               </label>
               <button type="button" class="btn btn-outline btn-sm" id="btnSampleMotivation">套用白話範例</button>
@@ -5802,7 +5823,7 @@
           <div class="field-group">
             <div class="field-label-bar">
               <label class="field-label" for="inpTeacherGuide">
-                <span class="field-status-dot todo" id="dotAuth">•</span>四、課堂與自己的投入（A）：老師在課堂提供的教材與架構
+                <span class="field-status-dot todo" id="dotAuth">•</span>四、課堂與自己的投入（A）：老師上課帶了哪些練習與教材？
                 <button type="button" class="tip-trigger" data-tip-title="老師帶練會不會扣分？" data-tip="完全不會！《呈現指南》p.53 強調：大學教授最看重「真實性」，只要大方寫出老師提供範例與架構、而你自己做了哪些筆記與除錯，反而非常加分！">?</button>
               </label>
               <button type="button" class="btn btn-outline btn-sm" id="btnSampleAuth">套用白話參考範例</button>
@@ -5811,7 +5832,7 @@
           </div>
 
           <div class="field-group">
-            <label class="field-label" for="inpGoals">四、課堂與自己的投入（B）：我自己的實作、筆記整理與複習方式</label>
+            <label class="field-label" for="inpGoals">四、課堂與自己的投入（B）：我課後自己怎麼練習、做筆記或複習？</label>
             <textarea id="inpGoals" class="tall" placeholder="寫出「你自己的投入」：例如把步驟改寫成白話、整理踩雷除錯紀錄、回家不看筆記盲測重做。"></textarea>
           </div>
         </div>
@@ -5967,6 +5988,10 @@
               <button type="button" class="fn-pill" data-fn-tpl="COUNTIFS">+ COUNTIFS</button>
               <button type="button" class="fn-pill" data-fn-tpl="FILTER">+ FILTER</button>
               <button type="button" class="fn-pill" data-fn-tpl="SORT">+ SORT</button>
+              <button type="button" class="fn-pill" data-fn-tpl="AVERAGEIF">+ AVERAGEIF</button>
+              <button type="button" class="fn-pill" data-fn-tpl="RANDARRAY">+ RANDARRAY</button>
+              <button type="button" class="fn-pill" data-fn-tpl="GOAL_SEEK">+ 目標搜尋</button>
+              <button type="button" class="fn-pill" data-fn-tpl="PIVOT_GROUP">+ 樞紐群組與篩選器</button>
               <button type="button" class="fn-pill" data-fn-tpl="RANDBETWEEN">+ RANDBETWEEN</button>
             </div>
             <div id="formulaList"></div>
@@ -5974,7 +5999,7 @@
 
           <div class="field-group">
             <label class="field-label">
-              4. 成果佐證：上傳操作畫面或筆記截圖（自動本機高畫質壓縮，確保 PDF ≤ 4MB）
+              4. 放上你的作品畫面：上傳 Excel 操作或學習筆記截圖（自動壓縮，不怕超過 4MB）
               <button type="button" class="tip-trigger" data-tip-title="截圖怎麼截最好看？" data-tip="《呈現指南》p.115 提醒：放上圖片一定要補 1 句簡短圖說！建議把 Excel 上方的「公式編輯列」或「樞紐設定視窗」一起截進去，系統會自動幫你在維持清晰度的前提下控管 4MB 內。">?</button>
             </label>
             <div class="upload-zone">
@@ -6418,7 +6443,7 @@
           <div class="attach-box" id="attachDropZone">
             <div class="field-label-bar" style="margin-bottom:4px;">
               <label class="field-label" style="margin-bottom:0;">
-                四、補充佐證附件（發表照片、個人筆記、檢定證書等）<span class="attach-badge-opt">自由選填</span>
+                四、上傳學習筆記與加分照片（手寫／數位筆記、發表照、證書）<span class="attach-badge-opt">自由選填</span>
                 <button type="button" class="tip-trigger" data-tip-title="沒有附件會扣分嗎？" data-tip="完全不會！這裡採 100% 自願上傳。如果沒有上傳任何檔案，最終匯出的目錄、PDF 和 Word 都不會出現附錄區塊；有上傳時才會自動生成漂亮的「附錄」喔！">?</button>
               </label>
             </div>
@@ -6448,7 +6473,7 @@
               <button type="button" class="btn btn-outline btn-sm" id="btnTriggerAttachUpload">＋ 選擇檔案（圖片 / PDF）</button>
               <button type="button" class="btn btn-outline btn-sm" id="btnPasteAttach" title="直接貼上截圖工具複製的畫面（例如 PDF 證書或筆記頁面）">📋 從剪貼簿貼上截圖</button>
               <input type="file" id="inpAttachUpload" accept="image/*,application/pdf,.pdf" multiple style="display:none">
-              <span id="attachCountLabel" style="font-size:12px; color:#78716c;">目前未上傳（輸出時將自動隱藏附錄）</span>
+              <span id="attachCountLabel" style="font-size:12px; color:#78716c;">目前未上傳（輸出時將自動隱藏附錄）</span><div style="width:100%;font-size:12px;color:#57534e;background:#f8faf8;border:1px solid #d6e4da;border-radius:8px;padding:7px 10px;margin-top:6px;line-height:1.55;">💡 <strong>小提醒：</strong>上傳 <strong>圖片檔（PNG／JPG）</strong> 會直接大圖嵌入成果內頁；若上傳 <strong>PDF 檔</strong>，系統會在附錄列出檔案清點表。想讓教授直接看到筆記畫面，建議改用截圖（PNG／JPG）上傳喔！</div>
             </div>
             <div id="attachmentList"></div>
           </div>
@@ -6467,7 +6492,7 @@
           <div class="field-group">
             <div class="field-label-bar">
               <label class="field-label" for="inpSummary">
-                <span class="field-status-dot todo" id="dotSummary">•</span>學習歷程平台「百字簡述」
+                <span class="field-status-dot todo" id="dotSummary">•</span>臺北酷課雲上傳用「百字簡述」（100 字內精華）
                 <button type="button" class="tip-trigger" data-tip-title="百字簡述會印在檔案裡嗎？" data-tip="學習歷程中央資料庫上傳時，除了上傳 PDF，系統還會要你貼上一段 100 字內的簡介。寫好後按「複製百字簡述」就能直接貼上平台！">?</button>
               </label>
               <span class="char-counter" id="charCounter">0 / 100 字</span>
@@ -6991,15 +7016,15 @@
         },
         {
           domain: '領域二、資料清理、格式化與驗證',
-          units: ['依現有資料智慧填滿', '自訂格式與資料驗證', '進階條件式格式與篩選']
+          units: ['填滿數列（等比／等差）與智慧填滿', '會計專用自訂格式與資料驗證', '條件式格式（資料橫條）與排序移除重複項']
         },
         {
-          domain: '領域三、進階公式、分析與巨集',
-          units: ['公式邏輯判斷 (IF/AND/OR)', '跨表函數查詢 (VLOOKUP)', '多條件統計與隨機抽樣 (COUNTIFS/RANDBETWEEN)', '動態資料篩選與排序 (FILTER/SORT)', '進階日期與時間函數', '公式稽核與錯誤修正', '簡易巨集建立與修改']
+          domain: '領域三、進階公式、模擬分析與巨集',
+          units: ['結構化表格參照與邏輯判斷 (IF/AND/OR)', '跨表與級距查詢 (VLOOKUP 完全／近似)', '條件統計與隨機陣列 (COUNTIF/AVERAGEIF/RANDARRAY)', '動態資料篩選與排序 (FILTER/SORT)', '模擬分析（目標搜尋 Goal Seek）', '公式稽核與錯誤修正', '簡易巨集建立與修改']
         },
         {
-          domain: '領域四、進階圖表與樞紐分析',
-          units: ['進階圖表建立與修改', '樞紐分析表管理', '樞紐分析圖動態視覺化']
+          domain: '領域四、進階組合圖與樞紐分析',
+          units: ['進階組合圖與圖表修改', '樞紐分析表與日期群組', '樞紐分析圖與交叉分析篩選器']
         }
       ];
 
@@ -7053,11 +7078,11 @@
           workType: 'comprehensive',
           presetId: 'growth',
           selectedUnits: [
-            '自訂格式與資料驗證',
-            '進階條件式格式與篩選',
-            '公式邏輯判斷 (IF/AND/OR)',
-            '跨表函數查詢 (VLOOKUP)',
-            '樞紐分析表管理'
+            '會計專用自訂格式與資料驗證',
+            '條件式格式（資料橫條）與排序移除重複項',
+            '結構化表格參照與邏輯判斷 (IF/AND/OR)',
+            '跨表與級距查詢 (VLOOKUP 完全／近似)',
+            '樞紐分析表與日期群組'
           ],
           selectedCompetencies: ['問題解決', '邏輯推理', '自主學習'],
           title: '',
@@ -7103,16 +7128,16 @@
           presetId: 'growth',
           selectedUnits: [
             '活頁簿管理與保護',
-            '自訂格式與資料驗證',
-            '進階條件式格式與篩選',
-            '公式邏輯判斷 (IF/AND/OR)',
-            '跨表函數查詢 (VLOOKUP)',
-            '多條件統計與隨機抽樣 (COUNTIFS/RANDBETWEEN)',
+            '會計專用自訂格式與資料驗證',
+            '條件式格式（資料橫條）與排序移除重複項',
+            '結構化表格參照與邏輯判斷 (IF/AND/OR)',
+            '跨表與級距查詢 (VLOOKUP 完全／近似)',
+            '條件統計與隨機陣列 (COUNTIF/AVERAGEIF/RANDARRAY)',
             '動態資料篩選與排序 (FILTER/SORT)',
-            '進階日期與時間函數',
+            '模擬分析（目標搜尋 Goal Seek）',
             '公式稽核與錯誤修正',
-            '樞紐分析表管理',
-            '樞紐分析圖動態視覺化'
+            '樞紐分析表與日期群組',
+            '樞紐分析圖與交叉分析篩選器'
           ],
           selectedCompetencies: ['問題解決', '邏輯推理', '自主學習', '資料整理與分析', '批判思考與資訊除錯'],
           title: '從只會按加總到看懂資料邏輯：我的 Excel 進階學習與成長筆記',
@@ -7220,7 +7245,19 @@
               if (!WORK_TYPES.some(w => w.id === merged.workType)) merged.workType = 'comprehensive';
               if (Array.isArray(merged.selectedUnits)) {
                 merged.selectedUnits = merged.selectedUnits.map(u =>
-                  u === '跨表函數查詢 (XLOOKUP/INDEX)' ? '跨表函數查詢 (VLOOKUP)' : u
+                  ({
+                    '跨表函數查詢 (XLOOKUP/INDEX)': '跨表與級距查詢 (VLOOKUP 完全／近似)',
+                    '跨表函數查詢 (VLOOKUP)': '跨表與級距查詢 (VLOOKUP 完全／近似)',
+                    '依現有資料智慧填滿': '填滿數列（等比／等差）與智慧填滿',
+                    '自訂格式與資料驗證': '會計專用自訂格式與資料驗證',
+                    '進階條件式格式與篩選': '條件式格式（資料橫條）與排序移除重複項',
+                    '公式邏輯判斷 (IF/AND/OR)': '結構化表格參照與邏輯判斷 (IF/AND/OR)',
+                    '多條件統計與隨機抽樣 (COUNTIFS/RANDBETWEEN)': '條件統計與隨機陣列 (COUNTIF/AVERAGEIF/RANDARRAY)',
+                    '進階日期與時間函數': '模擬分析（目標搜尋 Goal Seek）',
+                    '進階圖表建立與修改': '進階組合圖與圖表修改',
+                    '樞紐分析表管理': '樞紐分析表與日期群組',
+                    '樞紐分析圖動態視覺化': '樞紐分析圖與交叉分析篩選器'
+                  })[u] || u
                 );
               }
               return merged;
@@ -7232,11 +7269,18 @@
         return createEmptyState();
       }
 
+      let _lastQuotaWarnTs = 0;
       function saveState() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {
-          // Ignore quota errors
+          const now = Date.now();
+          if (now - _lastQuotaWarnTs > 12000) {
+            _lastQuotaWarnTs = now;
+            if (typeof showToast === 'function') {
+              showToast('⚠️ 圖片較多，瀏覽器暫存空間已滿！建議先點「匯出備份檔」保存，或到步驟 5 壓縮圖片釋放空間。');
+            }
+          }
         }
       }
 
@@ -7261,6 +7305,7 @@
         return String(str || '')
           .replace(/[ \t]+([，。、；：！？）」』】》])/g, '$1')
           .replace(/([（「『【《])[ \t]+/g, '$1')
+          .replace(/([，。、；：！？])[ \t]+/g, '$1')
           .replace(/([，。、；：！？）」』】》])[ \t]+([（「『【《])/g, '$1$2')
           .replace(/[ \t]{2,}/g, ' ')
           .trim();
@@ -7544,15 +7589,15 @@
           (formulaRows.length
             ? '<table><thead><tr><th style="width:24%;">單元與技巧</th><th style="width:42%;">操作步驟與公式整理</th><th style="width:34%;">操作重點與注意事項</th></tr></thead><tbody>' +
               formulaRows.map(f =>
-                '<tr><td><strong>' + escapeHtml(f.name || '-') + '</strong></td>' +
-                '<td><span class="code">' + escapeHtml(f.formula || '-') + '</span></td>' +
-                '<td>' + escapeHtml(polishZhText(f.purpose) || '-') + '</td></tr>'
+                '<tr><td style="text-align:left;"><strong>' + escapeHtml(polishZhText(f.name) || '-') + '</strong></td>' +
+                '<td style="text-align:left;"><div class="code" style="line-height:1.5;word-break:break-all;">' + escapeHtml(f.formula || '-').replace(/\n/g, '<br>') + '</div></td>' +
+                '<td style="text-align:justify;text-justify:inter-ideograph;line-height:1.72;">' + escapeHtml(polishZhText(f.purpose) || '-') + '</td></tr>'
               ).join('') + '</tbody></table>'
             : '') +
 
           state.images.map((img, i) =>
             '<p style="text-align:center;margin:8pt 0 2pt;"><img src="' + img.dataUrl + '" style="max-width:520px;height:auto;" alt="截圖 ' + (i + 1) + '"></p>' +
-            '<p style="text-align:center;font-size:9.5pt;color:#475569;margin:0 0 8pt;">圖 ' + (i + 1) + '：' + escapeHtml(img.caption || '操作畫面與學習筆記截圖') + '</p>'
+            '<p style="text-align:center;font-size:9.5pt;color:#475569;margin:0 0 8pt;">圖 ' + (i + 1) + '：' + escapeHtml(polishZhText(img.caption) || '操作畫面與學習筆記截圖') + '</p>'
           ).join('') +
 
           (state.insights.trim() ? '<h3>重點歸納與實作心得</h3>' + linesToUl(state.insights) : '') +
@@ -7561,9 +7606,9 @@
           (troubleRows.length
             ? '<table><thead><tr><th style="width:28%;">問題情境</th><th style="width:34%;">原因分析</th><th style="width:38%;">解決方式</th></tr></thead><tbody>' +
               troubleRows.map(t =>
-                '<tr><td><strong>' + escapeHtml(t.problem || '-') + '</strong></td>' +
-                '<td>' + escapeHtml(t.diagnosis || '-') + '</td>' +
-                '<td>' + escapeHtml(t.solution || '-') + '</td></tr>'
+                '<tr><td style="text-align:justify;text-justify:inter-ideograph;line-height:1.68;"><strong>' + escapeHtml(polishZhText(t.problem) || '-') + '</strong></td>' +
+                '<td style="text-align:justify;text-justify:inter-ideograph;line-height:1.68;">' + escapeHtml(polishZhText(t.diagnosis) || '-') + '</td>' +
+                '<td style="text-align:justify;text-justify:inter-ideograph;line-height:1.68;">' + escapeHtml(polishZhText(t.solution) || '-') + '</td></tr>'
               ).join('') + '</tbody></table>'
             : '') +
 
@@ -8305,7 +8350,7 @@
       async function handlePrintPdf() {
         await ensureUnder4MB(true);
         const mb = estimatePdfSizeMB().toFixed(2);
-        showToast('已確認容量約 ' + mb + ' MB（≤4MB）！請在列印視窗選「另存為 PDF」並勾選背景圖形');
+        showToast('容量約 ' + mb + ' MB（≤4MB）！列印時選「另存為 PDF」、勾選「背景圖形」並取消勾選「頁首與頁尾」，就會印出乾淨頁碼。');
         setTimeout(() => window.print(), 300);
       }
 
@@ -9517,7 +9562,7 @@
           '<style>' + cssText + ' body{background:#f1f5f9;padding:18px;} .a4-paper{margin:0 auto;} @media print{body{background:#fff;padding:0;} .no-print-bar{display:none!important;}}</style>' +
           '</head><body>' +
           '<div class="no-print-bar" style="max-width:794px;margin:0 auto 14px;display:flex;justify-content:space-between;align-items:center;background:#163a2c;color:#fff;padding:10px 16px;border-radius:10px;font-family:\'Microsoft JhengHei\',sans-serif;font-size:13px;">' +
-            '<span>此為純淨 A4 教授審查版面（已自動隱藏所有引導提示）</span>' +
+            '<span>此為純淨 A4 成果版面（建議於列印視窗勾選「背景圖形」、取消勾選「頁首與頁尾」，系統會自動印出乾淨頁碼）</span>' +
             '<button onclick="window.print()" style="background:#10b981;color:#fff;border:none;padding:7px 14px;border-radius:8px;font-weight:700;cursor:pointer;font-family:inherit;">列印 / 另存為 PDF (≤4MB)</button>' +
           '</div>' +
           '<article class="' + paper.className + '">' + paper.innerHTML + '</article>' +
@@ -9549,9 +9594,9 @@
 
       const FN_QUICK_TEMPLATES = {
         VLOOKUP: {
-          name: '跨工作表查詢（VLOOKUP）',
-          formula: '=IFERROR(VLOOKUP(B2, 對照表!$A$2:$C$10, 2, FALSE), "找不到資料")',
-          purpose: '自己的提醒：查詢值要在對照表最左欄，查詢範圍要按 F4 鎖定，最後記得填 FALSE 代表完全比對。'
+          name: '跨表與級距查詢（VLOOKUP）',
+          formula: '=VLOOKUP([@總計], 表格成績分數對照[#全部], 3, TRUE)',
+          purpose: '自己的提醒：查編號／姓名要用 FALSE（完全比對）；查分數區間等第則要改用 TRUE（近似比對），且對照表第一欄必須由小到大遞增排序！'
         },
         IF: {
           name: '多條件邏輯判斷（IF / AND / OR）',
@@ -9559,19 +9604,39 @@
           purpose: '自己的提醒：AND 代表條件都要成立、OR 代表只要符合一個就成立；文字結果記得加上英文雙引號 ""。'
         },
         COUNTIFS: {
-          name: '多條件統計筆數（COUNTIFS）',
-          formula: '=COUNTIFS(B2:B50, "高一", C2:C50, ">=80")',
-          purpose: '自己的提醒：每組條件都是「範圍, 條件」成對出現，大於等於等比較符號要用雙引號包起來（如 ">=80"）。'
+          name: '條件計數（COUNTIF / COUNTIFS）',
+          formula: '=COUNTIF(表格庫存[建立天數], ">7")',
+          purpose: '自己的提醒：算「有幾筆」要用 COUNTIF（多條件用 COUNTIFS），不能誤用計算總和的 SUMIF；比較符號要用雙引號包起來（如 ">7"）。'
+        },
+        AVERAGEIF: {
+          name: '條件平均與結構化參照（AVERAGEIF）',
+          formula: '=AVERAGEIF(表格魚類[礁岩類型], "人工", 表格魚類[成年])',
+          purpose: '自己的提醒：使用「表格名稱[欄位名稱]」的結構化參照，未來新增資料列時公式會自動納算，不需要手動修改範圍。'
         },
         FILTER: {
           name: '動態條件篩選（FILTER）',
-          formula: '=FILTER(A2:D50, C2:C50>=80, "無符合資料")',
-          purpose: '自己的提醒：不用手動開篩選器，原始資料更新時結果會自動重算；記得預留下方空白列避免 #SPILL! 錯誤。'
+          formula: '=FILTER(表格顧問[名字], 表格顧問[職稱]=J3, "")',
+          purpose: '自己的提醒：不用手動開篩選器，原始資料更新時名單會自動重算；第 3 參數填 "" 可避免查無資料時出現 #CALC!，下方要預留空白列。'
         },
         SORT: {
           name: '動態資料排序（SORT）',
           formula: '=SORT(A2:D50, 3, -1)',
           purpose: '自己的提醒：第 2 個參數是排序依據欄（3 代表第 3 欄），第 3 個參數填 1 是遞增、-1 是由大到小遞減。'
+        },
+        RANDARRAY: {
+          name: '動態隨機陣列模擬（RANDARRAY）',
+          formula: '=RANDARRAY(20, 4, 3, 5, TRUE)*100',
+          purpose: '自己的提醒：依序設定「列數、欄數、最小值、最大值、整數(TRUE)」，再搭配算術運算（×100）就能一次產生整張模擬面額表。'
+        },
+        GOAL_SEEK: {
+          name: '模擬分析反推目標（目標搜尋 Goal Seek）',
+          formula: '資料 → 模擬分析 → 目標搜尋（目標儲存格 $F$4｜目標值 6000｜變數儲存格 $D$4）',
+          purpose: '自己的提醒：目標儲存格一定要放含公式的結果格，變數儲存格放不含公式的輸入格，就能讓 Excel 自動反推達標所需的加成或單價。'
+        },
+        PIVOT_GROUP: {
+          name: '樞紐分析表日期群組與交叉分析篩選器',
+          formula: '樞紐分析表日期欄右鍵 → 組成群組（設定天數間隔）→ 插入「交叉分析篩選器」',
+          purpose: '自己的提醒：把零散日期每 6 天或每月組成群組後，再搭配交叉分析篩選器點選特定項目，就能快速看出不同區間的趨勢高峰。'
         },
         RANDBETWEEN: {
           name: '隨機整數抽樣／模擬（RANDBETWEEN）',
